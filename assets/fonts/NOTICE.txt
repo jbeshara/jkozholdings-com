@@ -1,0 +1,3 @@
+Instrument Sans and Instrument Serif are included under the SIL Open Font License.
+Copyright of the respective font authors. These files are bundled so the draft
+site can be previewed and later hosted without a third-party font request.
