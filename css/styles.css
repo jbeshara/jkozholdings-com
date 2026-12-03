@@ -1,0 +1,441 @@
+/* JKOZ Holdings LLC — draft site styles. Not published. */
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("../assets/fonts/InstrumentSans-VariableFont_wdth,wght.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("../assets/fonts/InstrumentSans-Italic-VariableFont_wdth,wght.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("../assets/fonts/InstrumentSerif-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("../assets/fonts/InstrumentSerif-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --bg: #1C1D1B;
+  --bg-raised: #252622;
+  --bg-header: rgba(28, 29, 27, 0.88);
+  --text: #F0EEE8;
+  --text-muted: #C8C4BA;
+  --line: #3A3B37;
+  --accent: #D08A4C;
+  --accent-hover: #E4A066;
+  --accent-soft: rgba(208, 138, 76, 0.16);
+  --focus: #E8C9A4;
+  --font-sans: "Instrument Sans", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --space: clamp(1.25rem, 4vw, 2.5rem);
+  --max: 68rem;
+  --header-h: 4.5rem;
+  --radius: 999px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 0.75rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  line-height: 1.65;
+  font-weight: 400;
+  color: var(--text);
+  background: var(--bg);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 0.35rem;
+}
+
+.skip-link:focus {
+  top: 1rem;
+  color: var(--bg);
+  outline: 2px solid var(--focus);
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: var(--header-h);
+  background: var(--bg-header);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner,
+.hero-inner,
+.panel-inner,
+.footer-inner {
+  width: min(var(--max), calc(100% - 2 * var(--space)));
+  margin-inline: auto;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 100%;
+}
+
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--text);
+  text-decoration: none;
+  min-height: 44px;
+  flex-shrink: 0;
+}
+
+.wordmark:hover {
+  color: var(--text);
+}
+
+.wordmark-mark {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  flex: 0 0 auto;
+  border: 1px solid var(--accent);
+  border-radius: 0.45rem;
+  color: var(--accent);
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  line-height: 1;
+  padding-top: 0.05rem;
+}
+
+.wordmark-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
+  line-height: 1.05;
+}
+
+.wordmark-name {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  letter-spacing: 0.08em;
+}
+
+.wordmark-entity {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.site-nav a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 0.65rem 0.9rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.site-nav a:hover {
+  color: var(--accent-hover);
+}
+
+.hero {
+  padding: clamp(3.75rem, 11vh, 7.25rem) 0 clamp(4.75rem, 14vh, 9rem);
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse 80% 55% at 10% 0%, rgba(208, 138, 76, 0.10), transparent 55%),
+    var(--bg);
+}
+
+.eyebrow {
+  margin: 0 0 1.25rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.hero h1 {
+  margin: 0;
+  max-width: 14ch;
+  font-family: var(--font-serif);
+  font-size: clamp(3.15rem, 9.2vw, 6.75rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.lede {
+  margin: 1.5rem 0 0;
+  max-width: 28ch;
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  color: var(--text-muted);
+}
+
+.hero-action {
+  margin: 2.25rem 0 0;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.85rem 1.45rem;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+  font-size: 1.05rem;
+  text-decoration: none;
+  letter-spacing: 0.01em;
+}
+
+.button:hover {
+  background: var(--accent-hover);
+  color: var(--bg);
+}
+
+.panel {
+  padding: clamp(3.5rem, 9vh, 6.5rem) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.panel-inner {
+  display: grid;
+  grid-template-columns: minmax(8rem, 14rem) minmax(0, 1fr);
+  column-gap: clamp(1.5rem, 5vw, 4rem);
+  row-gap: 0.75rem;
+  align-items: start;
+}
+
+.section-label {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding-top: 0.55rem;
+}
+
+.panel h2 {
+  margin: 0 0 1.15rem;
+  grid-column: 2;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4.2vw, 3.15rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  max-width: 18ch;
+}
+
+.prose {
+  grid-column: 2;
+  max-width: 38rem;
+}
+
+.prose p {
+  margin: 0 0 1.2rem;
+  color: var(--text-muted);
+  font-size: clamp(1.125rem, 1.6vw, 1.28rem);
+}
+
+.prose p:last-child {
+  margin-bottom: 0;
+}
+
+.email-link {
+  grid-column: 2;
+  display: inline-flex;
+  align-items: center;
+  margin-top: 1.5rem;
+  color: var(--text);
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 3.2vw, 2.35rem);
+  line-height: 1.25;
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent);
+  width: fit-content;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  padding-bottom: 0.15rem;
+}
+
+.email-link:hover {
+  color: var(--accent-hover);
+  border-bottom-color: var(--accent-hover);
+}
+
+.site-footer {
+  padding: 2.5rem 0 3rem;
+  background: var(--bg-raised);
+}
+
+.footer-inner {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.footer-name {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+}
+
+.footer-meta,
+.footer-copy {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.footer-copy {
+  margin-top: 0.85rem;
+}
+
+@media (max-width: 720px) {
+  .panel-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .panel h2,
+  .prose,
+  .email-link,
+  .section-label {
+    grid-column: 1;
+  }
+
+  .section-label {
+    padding-top: 0;
+    margin-bottom: 0.35rem;
+  }
+
+  .hero h1 {
+    max-width: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .wordmark-entity {
+    letter-spacing: 0.1em;
+  }
+
+  .site-nav a {
+    padding-inline: 0.55rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .wordmark-mark {
+    width: 2.15rem;
+    height: 2.15rem;
+    font-size: 1.25rem;
+  }
+
+  .wordmark-name {
+    font-size: 1.15rem;
+  }
+
+  .wordmark-entity {
+    font-size: 0.64rem;
+  }
+
+  .site-nav a {
+    padding-inline: 0.45rem;
+  }
+}
